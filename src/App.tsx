@@ -712,38 +712,9 @@ export default function App() {
           {/* Main Flight Path Visualization */}
           <div ref={flightViewRef} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Wind size={18} className="text-slate-400" />
-                  <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider">מסלול טיסה אחרון</h3>
-                </div>
-                <div className="relative">
-                  <button 
-                    onClick={handleResearchQuestionClick}
-                    className={cn(
-                      "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95",
-                      currentFlight 
-                        ? "bg-amber-100 hover:bg-amber-200 text-amber-700" 
-                        : "bg-slate-100 text-slate-400 hover:bg-slate-200"
-                    )}
-                  >
-                    <HelpCircle size={14} />
-                    שאלת חקר
-                  </button>
-                  <AnimatePresence>
-                    {showLaunchHint && (
-                      <motion.div 
-                        initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                        className="absolute top-full right-0 mt-2 w-48 bg-slate-800 text-white text-[10px] p-2 rounded-xl shadow-xl z-50 text-center font-bold border border-slate-700"
-                      >
-                        <div className="absolute -top-1 right-4 w-2 h-2 bg-slate-800 rotate-45 border-t border-l border-slate-700" />
-                        שגר תחילה את הרקטה כדי לקבל שאלת חקר!
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+              <div className="flex items-center gap-2">
+                <Wind size={18} className="text-slate-400" />
+                <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider">מסלול טיסה אחרון</h3>
               </div>
               <div className="h-80 bg-slate-50 rounded-2xl border border-slate-200 p-4 relative overflow-hidden">
                 {isSimulating && (
@@ -793,15 +764,11 @@ export default function App() {
               </div>
             </div>
 
-            {currentFlight && (
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-6 space-y-4"
-              >
-                {/* Results Summary */}
-                <div className="p-4 bg-indigo-50 rounded-xl border border-indigo-100 flex flex-col md:flex-row items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-8">
+            {/* Results Summary & Research Button */}
+            <div className="mt-6 p-4 bg-indigo-50 rounded-xl border border-indigo-100 flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-8">
+                {currentFlight ? (
+                  <>
                     <div>
                       <p className="text-xs text-indigo-600 font-bold uppercase">מרחק טיסה</p>
                       <p className="text-2xl font-black text-indigo-900">{currentFlight.distance} מ'</p>
@@ -822,9 +789,50 @@ export default function App() {
                         </div>
                       </div>
                     )}
+                  </>
+                ) : (
+                  <div className="flex items-center gap-2 text-indigo-300 italic text-sm py-2">
+                    <Rocket size={18} className="animate-pulse" />
+                    ממתין לשיגור הרקטה...
                   </div>
-                </div>
+                )}
+              </div>
 
+              <div className="relative">
+                <button 
+                  onClick={handleResearchQuestionClick}
+                  className={cn(
+                    "flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all shadow-lg active:scale-95",
+                    currentFlight 
+                      ? "bg-amber-500 hover:bg-amber-600 text-white shadow-amber-100" 
+                      : "bg-slate-200 text-slate-400 cursor-not-allowed"
+                  )}
+                >
+                  <HelpCircle size={20} />
+                  שאלת חקר
+                </button>
+                <AnimatePresence>
+                  {showLaunchHint && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                      animate={{ opacity: 1, y: -20, scale: 1 }}
+                      exit={{ opacity: 0, y: -10, scale: 0.9 }}
+                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-slate-800 text-white text-[10px] p-2 rounded-xl shadow-xl z-50 text-center font-bold border border-slate-700"
+                    >
+                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45 border-b border-r border-slate-700" />
+                      שגר תחילה את הרקטה כדי לקבל שאלת חקר!
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {currentFlight && (
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-6 space-y-4"
+              >
                 {/* Summary & Conclusions */}
                 <div className="p-6 bg-white rounded-xl border-2 border-indigo-100 shadow-sm space-y-4">
                   <div className="flex items-center gap-3">
