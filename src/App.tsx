@@ -573,7 +573,7 @@ export default function App() {
                   <span className="font-mono font-bold text-indigo-600">{params.noseLength}</span>
                 </div>
                 <input 
-                  type="range" min="5" max="25" step="1"
+                  type="range" min="1" max="25" step="1"
                   value={params.noseLength}
                   onChange={(e) => {
                     setParams({ ...params, noseLength: parseInt(e.target.value) });

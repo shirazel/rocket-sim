@@ -5,8 +5,8 @@
 
 export interface RocketParams {
   bodyLength: number; // 10-50
-  noseLength: number; // 5-20
-  wingSize: number; // 5-15
+  noseLength: number; // 1-25
+  wingSize: number; // 5-20
   wingPosition: number; // 0-1 (from bottom)
 }
 
